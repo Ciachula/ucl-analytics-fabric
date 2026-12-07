@@ -1,0 +1,35 @@
+id: ucl-app
+name: ucl-app
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://<YOUR_APP>.webapp.fabricapps.net
+  data:
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    assetAccess: protected
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+  functions:
+    enabled: false
+connectors:
+  - name: ucl
+    type: fabric-semanticmodel
+    config:
+      workspaceId: <WORKSPACE_ID>
+      itemId: <SEMANTIC_MODEL_ID>
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

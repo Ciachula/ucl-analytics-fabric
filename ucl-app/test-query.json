@@ -1,0 +1,3 @@
+{
+  "query": "EVALUATE TOPN(5, league_table, league_table[points], DESC)"
+}

@@ -1,0 +1,90 @@
+# Repository structure
+
+```
+ucl_project/
+├── README.md                     # Project overview, setup and run instructions
+├── repository_structure.md       # This file
+├── .gitignore                    # Ignores generated files, local environments and secrets
+│
+├── notebooks/                    # Microsoft Fabric notebooks (Raw and Bronze layers)
+│   ├── 01_ingest_espn.ipynb      # Downloads scoreboard and match details from the ESPN API to Files/raw
+│   ├── 01_ingest_espn.py         # Same notebook as a plain Python file (readable diffs)
+│   ├── 02_bronze.ipynb           # Loads the raw JSON files into Bronze Delta tables
+│   └── 02_bronze.py              # Same notebook as a plain Python file
+│
+├── dbt/                          # dbt project ucl_analytics (Silver and Gold layers)
+│   ├── dbt_project.yml           # Project config: models are Delta tables, tagged silver / gold
+│   ├── profiles.yml.example      # Connection template for the Fabric Lakehouse (copy to ~/.dbt/profiles.yml)
+│   ├── pyproject.toml            # uv project: Python 3.12, dbt-fabricspark[cli]
+│   ├── uv.lock                   # Locked Python dependency versions
+│   ├── .python-version           # Python version used by uv
+│   ├── models/
+│   │   ├── sources.yml           # Bronze tables as dbt sources
+│   │   ├── silver/               # Parsed, cleaned data
+│   │   │   ├── silver.yml        # Column descriptions and tests
+│   │   │   ├── silver_matches.sql
+│   │   │   ├── silver_teams.sql
+│   │   │   ├── silver_team_stats.sql
+│   │   │   ├── silver_match_events.sql
+│   │   │   ├── silver_lineups.sql
+│   │   │   └── silver_player_stats.sql
+│   │   └── gold/                 # Star schema for reporting
+│   │       ├── gold.yml          # Column descriptions and tests
+│   │       ├── dim_team.sql
+│   │       ├── dim_player.sql
+│   │       ├── fact_match.sql
+│   │       ├── fact_team_match.sql
+│   │       ├── fact_player_match.sql
+│   │       ├── fact_match_event.sql
+│   │       └── league_table.sql  # League phase standings
+│   └── tests/                    # Singular tests (business rules)
+│       ├── every_match_has_two_teams.sql
+│       └── points_per_match_are_valid.sql
+│
+├── ucl-app/                      # Fabric App: React + Vite + Rayfin (created from the "dataapp" template)
+│   ├── package.json              # npm scripts: dev, build, build:fabric, test, lint
+│   ├── package-lock.json         # Locked npm dependency versions
+│   ├── index.html                # Vite entry page
+│   ├── vite.config.ts            # Vite build config
+│   ├── vitest.config.ts          # Unit test config
+│   ├── tsconfig.json             # TypeScript config
+│   ├── eslint.config.js          # Lint rules
+│   ├── components.json           # UI component config
+│   ├── test-query.json           # Sample DAX query for testing the connector
+│   ├── AGENTS.md                 # Instructions for AI coding agents working on the app
+│   ├── .agents/skills/           # Agent skills from the template (DAX, visuals, Rayfin)
+│   ├── .mcp.json                 # Rayfin MCP server config for AI agents
+│   ├── .github/workflows/        # CodeQL security scan (from the template)
+│   ├── README.md, LICENSE, SECURITY.md, CODE_OF_CONDUCT.md   # Template documents from Microsoft
+│   ├── rayfin/
+│   │   ├── rayfin.yml            # App config: auth, static hosting, "ucl" semantic model connector
+│   │   ├── .lockfile.json        # Rayfin scaffolding versions
+│   │   └── connectors/ucl/schema.ts   # Generated typed schema of the "ucl" connector
+│   ├── scripts/                  # Helpers: run DAX against the model, validate visuals
+│   └── src/
+│       ├── main.tsx              # App entry point
+│       ├── App.tsx               # Page: league phase table, league phase matches, top scorers
+│       ├── queries.ts            # DAX queries sent to the semantic model
+│       ├── components/           # Auth gate (sign-in)
+│       ├── hooks/                # Auth, theme and semantic model query hooks
+│       ├── lib/                  # Rayfin client, connectors, query cache, data helpers
+│       ├── services/             # Auth and language services
+│       └── *.spec.tsx / *.spec.ts   # Unit tests (Vitest)
+│
+└── images/                       # Screenshots and diagrams for the documentation (see images/README.md)
+```
+
+## Not in the repository
+
+These files exist locally but are ignored by `.gitignore`:
+
+| Path | Why |
+| --- | --- |
+| `dbt/.venv/` | Python environment; recreate with `uv sync` |
+| `dbt/target/`, `dbt/logs/` | dbt build output and logs; recreated on every run |
+| `~/.dbt/profiles.yml` | Real connection settings with workspace and Lakehouse IDs |
+| `ucl-app/node_modules/` | npm packages; recreate with `npm install` |
+| `ucl-app/dist/` | Built app; recreate with `npm run build` |
+| `ucl-app/.env.local`, `ucl-app/rayfin/.env*` | Local environment settings and secrets |
+| `ucl-app/rayfin/.deployments.json` | Deployment state of your Fabric App |
+| `.vscode/` | Personal editor settings |

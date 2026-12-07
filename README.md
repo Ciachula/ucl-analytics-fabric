@@ -1,7 +1,8 @@
 # UEFA Champions League 2026/27 – Analytics with Microsoft Fabric and dbt
 
 This project shows a complete data pipeline: from the public ESPN API, through a medallion architecture
-(Bronze → Silver → Gold) in Microsoft Fabric and transformations in dbt, to a semantic model and an app.
+(Bronze → Silver → Gold) in Microsoft Fabric and transformations in dbt, to a semantic model and a
+Fabric App (React) that shows the league table, matches and top scorers.
 
 ## Architecture
 
@@ -12,24 +13,40 @@ flowchart LR
     BRONZE -->|dbt| SILVER[Silver<br/>parsed, clean data]
     SILVER -->|dbt| GOLD[Gold<br/>dimensions, facts, league table]
     GOLD --> MODEL[Semantic model]
-    MODEL --> APP[Report / Fabric App]
+    MODEL -->|DAX via Rayfin connector| APP[Fabric App<br/>ucl-app]
 ```
 
 ## Layers
 
-| Layer | Tool | Tables |
+| Layer | Tool | Objects |
 | --- | --- | --- |
 | Raw | Notebook 01 (Python) | `Files/raw/scoreboard/*.json`, `Files/raw/match_details/*.json` |
 | Bronze | Notebook 02 (PySpark) | `bronze_scoreboard`, `bronze_match_details` |
 | Silver | dbt (Spark SQL) | `silver_matches`, `silver_teams`, `silver_team_stats`, `silver_match_events`, `silver_lineups`, `silver_player_stats` |
 | Gold | dbt (Spark SQL) | `dim_team`, `dim_player`, `fact_match`, `fact_team_match`, `fact_player_match`, `fact_match_event`, `league_table` |
+| Semantic model | Fabric (Power BI) | Gold tables with relationships |
+| App | React + Rayfin (`ucl-app`) | League phase table, league phase matches, top scorers |
 
 ## Data quality
 
 dbt tests check unique keys, missing values, relationships between tables, accepted values
 (match status, result) and business rules (every match has two teams, a match awards 2 or 3 points).
 
+## Repository structure
+
+```
+ucl_project/
+├── notebooks/   # Fabric notebooks: ESPN ingest (Raw) and Bronze load
+├── dbt/         # dbt project: Silver and Gold models, tests, uv environment
+├── ucl-app/     # Fabric App (React + Vite + Rayfin) on top of the semantic model
+└── images/      # Screenshots and diagrams used in the documentation
+```
+
+See [repository_structure.md](repository_structure.md) for a file-by-file description.
+
 ## Setup
+
+### dbt (data pipeline)
 
 Requirements: [uv](https://docs.astral.sh/uv/) and access to a Microsoft Fabric workspace with a Lakehouse.
 
@@ -42,11 +59,49 @@ cp profiles.yml.example ~/.dbt/profiles.yml   # then fill in WORKSPACE_ID, LAKEH
 dbt debug                                 # checks the connection
 ```
 
+`dbt-fabricspark` works with dbt Core 1.x only; dbt v2 does not support Fabric Lakehouse yet.
+
+### App (ucl-app)
+
+Requirements: Node.js 22 and access to the semantic model built on the Gold tables.
+
+```bash
+cd ucl-app
+npm install
+npx rayfin login                          # sign in with your Fabric account
+npm run dev                               # local dev server on http://localhost:5173
+```
+
+The app talks to the semantic model through the Rayfin connector `ucl`, registered in
+`ucl-app/rayfin/rayfin.yml`. To point it at your own model, register a new connector:
+
+```bash
+npx rayfin connector add --type fabric-semanticmodel --name ucl --workspace-id <WORKSPACE_ID> --item-id <SEMANTIC_MODEL_ID>
+```
+
 ## How to run
 
 1. Notebook `01_ingest_espn` – downloads the season data into the Lakehouse.
 2. Notebook `02_bronze` – loads the files into Bronze tables.
 3. `dbt build` in the `dbt` folder – builds Silver and Gold and runs the tests.
+4. Create a semantic model on the Gold tables in Fabric.
+5. `npm run dev` in `ucl-app` – preview the app; `npx rayfin up --workspace-uri "<workspace-uri>"` – publish it to Fabric.
+
+## Screenshots
+
+Screenshots live in [images/](images/).
+
+### Semantic model
+
+Star schema on the Gold tables: `dim_team` and `dim_player` with match, team, player and event facts,
+plus the `league_table` standings.
+
+![Semantic model – relationships between Gold tables](images/semantic_model.png)
+
+<!-- More screenshots to add:
+![Fabric App – league phase table](images/app_league_table.png)
+![dbt lineage](images/dbt_lineage.png)
+-->
 
 ## Data source
 
