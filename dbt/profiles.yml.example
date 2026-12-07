@@ -1,0 +1,26 @@
+# dbt connection to the Fabric Lakehouse.
+# Copy this file to C:\Users\<your_name>\.dbt\profiles.yml and fill in the placeholders.
+# Do NOT commit the real profiles.yml to GitHub.
+#
+# Where to find the IDs: open your Lakehouse in Fabric and look at the browser address:
+#   https://app.fabric.microsoft.com/groups/<WORKSPACE_ID>/lakehouses/<LAKEHOUSE_ID>
+#
+# Sign-in: before running dbt, run `az login` in the terminal
+# and sign in with the account you use in Fabric.
+ucl_fabric:
+  target: dev
+  outputs:
+    dev:
+      type: fabricspark
+      authentication: CLI
+      endpoint: https://api.fabric.microsoft.com/v1
+      workspaceid: "<WORKSPACE_ID>"
+      lakehouseid: "<LAKEHOUSE_ID>"
+      lakehouse: "<LAKEHOUSE_NAME>"
+      schema: "<LAKEHOUSE_NAME>"
+      threads: 1
+      connect_retries: 3
+      connect_timeout: 60
+      retry_all: true
+      spark_config:
+        name: "ucl_dbt"

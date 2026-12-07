@@ -1,0 +1,8 @@
+[project]
+name = "ucl-analytics"
+version = "0.1.0"
+description = "UEFA Champions League analytics - dbt models for Microsoft Fabric Lakehouse"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dbt-fabricspark[cli]>=1.13.15",
+]

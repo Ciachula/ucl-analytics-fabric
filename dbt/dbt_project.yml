@@ -1,0 +1,18 @@
+name: ucl_analytics
+version: "1.0.0"
+config-version: 2
+
+profile: ucl_fabric
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  ucl_analytics:
+    # Every model is saved as a Delta table in the Lakehouse.
+    +materialized: table
+    +file_format: delta
+    silver:
+      +tags: ["silver"]
+    gold:
+      +tags: ["gold"]

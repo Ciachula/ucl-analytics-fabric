@@ -1,0 +1,12 @@
+version: 2
+
+# Sources = Bronze tables created by the 02_bronze notebook.
+# dbt does not create them, it only reads from them.
+sources:
+  - name: bronze
+    schema: "{{ target.schema }}"
+    tables:
+      - name: bronze_scoreboard
+        description: Raw daily schedules from ESPN (one JSON file = one row).
+      - name: bronze_match_details
+        description: Raw details of finished matches from ESPN (one match = one row).

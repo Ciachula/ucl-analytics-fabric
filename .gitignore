@@ -1,0 +1,24 @@
+# dbt - pliki generowane przy uruchomieniu
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# Prawdziwy profil z ID środowiska - nigdy nie publikuj
+profiles.yml
+*.bak
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Edytor i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Zmienne środowiskowe / sekrety
+.env
+.env.*

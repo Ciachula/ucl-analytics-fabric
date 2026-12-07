@@ -1,0 +1,56 @@
+version: 2
+
+# Descriptions and tests for the Silver layer.
+# Run the tests with: dbt test (or dbt build = models + tests).
+
+models:
+  - name: silver_matches
+    description: Champions League matches - one row per match.
+    columns:
+      - name: match_id
+        description: ESPN match identifier.
+        data_tests: [unique, not_null]
+      - name: status
+        description: pre = scheduled, in = live, post = finished.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["pre", "in", "post"]
+      - name: first_competitor_side
+        description: Checks that the first team in the ESPN list is always the home team.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["home"]
+
+  - name: silver_teams
+    description: Teams - one row per team.
+    columns:
+      - name: team_id
+        data_tests: [unique, not_null]
+
+  - name: silver_team_stats
+    description: Team stats per match (long format).
+    columns:
+      - name: match_id
+        data_tests: [not_null]
+      - name: stat_name
+        data_tests: [not_null]
+
+  - name: silver_match_events
+    description: Match events in the order they happened.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+
+  - name: silver_lineups
+    description: Matchday squads - one row per player per match.
+    columns:
+      - name: lineup_id
+        data_tests: [unique, not_null]
+
+  - name: silver_player_stats
+    description: Player stats per match (long format).
+    columns:
+      - name: player_id
+        data_tests: [not_null]

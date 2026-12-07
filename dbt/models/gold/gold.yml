@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: dim_team
+    description: Team dimension.
+    columns:
+      - name: team_id
+        data_tests: [unique, not_null]
+
+  - name: dim_player
+    description: Player dimension (team and position taken from the most recent match).
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+      - name: team_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+
+  - name: fact_match
+    description: Matches with the result and the league phase matchday.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: home_team_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: away_team_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Home win", "Away win", "Draw"]
+
+  - name: fact_team_match
+    description: Finished matches from each team's point of view (2 rows per match).
+    columns:
+      - name: team_match_id
+        data_tests: [unique, not_null]
+      - name: result
+        description: W = win, D = draw, L = loss.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["W", "D", "L"]
+
+  - name: fact_player_match
+    description: Players in matchday squads with their stats.
+    columns:
+      - name: player_match_id
+        data_tests: [unique, not_null]
+      - name: player_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_player')
+                field: player_id
+
+  - name: fact_match_event
+    description: Match events with a category.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Goal", "Own goal", "Yellow card", "Red card", "Substitution", "Other"]
+
+  - name: league_table
+    description: League phase table calculated from the results.
+    columns:
+      - name: position
+        data_tests: [unique, not_null]
+      - name: team_id
+        data_tests: [unique, not_null]
