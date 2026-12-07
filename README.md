@@ -2,7 +2,7 @@
 
 This project shows a complete data pipeline: from the public ESPN API, through a medallion architecture
 (Bronze → Silver → Gold) in Microsoft Fabric and transformations in dbt, to a semantic model and a
-Fabric App (React) that shows the league table, matches and top scorers.
+Fabric App (React) - a dashboard with the league table and qualification zones, matches, players and team analyses.
 
 ## Architecture
 
@@ -25,7 +25,7 @@ flowchart LR
 | Silver | dbt (Spark SQL) | `silver_matches`, `silver_teams`, `silver_team_stats`, `silver_match_events`, `silver_lineups`, `silver_player_stats` |
 | Gold | dbt (Spark SQL) | `dim_team`, `dim_player`, `fact_match`, `fact_team_match`, `fact_player_match`, `fact_match_event`, `league_table` |
 | Semantic model | Fabric (Power BI) | Gold tables with relationships |
-| App | React + Rayfin (`ucl-app`) | League phase table, league phase matches, top scorers |
+| App | React + Rayfin (`ucl-app`) | Dashboard: league table with qualification zones, matches, players, team stats analyses |
 
 ## Data quality
 

@@ -31,4 +31,4 @@ ucl-app/.github/
 ucl-app/SECURITY.md
 ucl-app/CODE_OF_CONDUCT.md
 ucl-app/README.template.md
-ucl-app/test-query.json
+ucl-app/test-*.json

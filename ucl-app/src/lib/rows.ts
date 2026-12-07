@@ -26,6 +26,13 @@ export const asNumber = (value: unknown): number => (typeof value === "number" ?
 
 export const asText = (value: unknown): string => (value == null ? "" : String(value));
 
+// Date as a number (milliseconds), handy for sorting by date.
+export function asTime(value: unknown): number {
+    if (value == null) return 0;
+    const date = value instanceof Date ? value : new Date(value as string | number);
+    return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+}
+
 export function asDate(value: unknown): string {
     if (value == null) return "";
     const date = value instanceof Date ? value : new Date(value as string | number);

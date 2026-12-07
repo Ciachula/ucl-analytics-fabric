@@ -12,6 +12,11 @@ models:
     columns:
       - name: player_id
         data_tests: [unique, not_null]
+      - name: position_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Goalkeeper", "Defender", "Midfielder", "Forward", "Unknown"]
       - name: team_id
         data_tests:
           - relationships:

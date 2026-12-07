@@ -7,7 +7,7 @@ ucl_project/
 ├── .gitignore                    # Ignores generated files, local environments and secrets
 │
 ├── notebooks/                    # Microsoft Fabric notebooks (Raw and Bronze layers)
-│   ├── 01_ingest_espn.ipynb      # Downloads scoreboard and match details from the ESPN API to Files/raw
+│   ├── 01_ingest_espn.ipynb      # Downloads scoreboard, match details from the ESPN API to Files/raw
 │   ├── 01_ingest_espn.py         # Same notebook as a plain Python file (readable diffs)
 │   ├── 02_bronze.ipynb           # Loads the raw JSON files into Bronze Delta tables
 │   └── 02_bronze.py              # Same notebook as a plain Python file
@@ -31,7 +31,7 @@ ucl_project/
 │   │   └── gold/                 # Star schema for reporting
 │   │       ├── gold.yml          # Column descriptions and tests
 │   │       ├── dim_team.sql
-│   │       ├── dim_player.sql
+│   │       ├── dim_player.sql    # Player, team, position and position group
 │   │       ├── fact_match.sql
 │   │       ├── fact_team_match.sql
 │   │       ├── fact_player_match.sql
@@ -59,11 +59,12 @@ ucl_project/
 │   ├── scripts/                  # Helpers: run DAX against the model, validate visuals
 │   └── src/
 │       ├── main.tsx              # App entry point
-│       ├── App.tsx               # Page: league phase table, league phase matches, top scorers
+│       ├── App.tsx               # Dashboard shell: season KPIs and tabs
 │       ├── queries.ts            # DAX queries sent to the semantic model
-│       ├── components/           # Auth gate (sign-in)
+│       ├── views/                # League table, Matches, Players, Team stats, team profile, match details
+│       ├── components/           # Shared UI (cards, KPIs, filters, bar list), scatter chart, auth gate
 │       ├── hooks/                # Auth, theme and semantic model query hooks
-│       ├── lib/                  # Rayfin client, connectors, query cache, data helpers
+│       ├── lib/                  # Rayfin client, query hook, qualification zones, team metrics, data helpers
 │       ├── services/             # Auth and language services
 │       └── *.spec.tsx / *.spec.ts   # Unit tests (Vitest)
 │
