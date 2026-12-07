@@ -22,3 +22,13 @@ Thumbs.db
 # Zmienne środowiskowe / sekrety
 .env
 .env.*
+
+# ucl-app - pliki szablonu i narzędzi AI, trzymane tylko lokalnie
+ucl-app/.agents/
+ucl-app/AGENTS.md
+ucl-app/.mcp.json
+ucl-app/.github/
+ucl-app/SECURITY.md
+ucl-app/CODE_OF_CONDUCT.md
+ucl-app/README.template.md
+ucl-app/test-query.json

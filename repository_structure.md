@@ -50,14 +50,10 @@ ucl_project/
 │   ├── tsconfig.json             # TypeScript config
 │   ├── eslint.config.js          # Lint rules
 │   ├── components.json           # UI component config
-│   ├── test-query.json           # Sample DAX query for testing the connector
-│   ├── AGENTS.md                 # Instructions for AI coding agents working on the app
-│   ├── .agents/skills/           # Agent skills from the template (DAX, visuals, Rayfin)
-│   ├── .mcp.json                 # Rayfin MCP server config for AI agents
-│   ├── .github/workflows/        # CodeQL security scan (from the template)
-│   ├── README.md, LICENSE, SECURITY.md, CODE_OF_CONDUCT.md   # Template documents from Microsoft
+│   ├── README.md                 # App overview: views, stack, how to run and publish
+│   ├── LICENSE                   # MIT notice for the Microsoft template code (credit, not a project license)
 │   ├── rayfin/
-│   │   ├── rayfin.yml            # App config: auth, static hosting, "ucl" semantic model connector
+│   │   ├── rayfin.yml            # App config: auth, static hosting, "ucl" connector (IDs are placeholders)
 │   │   ├── .lockfile.json        # Rayfin scaffolding versions
 │   │   └── connectors/ucl/schema.ts   # Generated typed schema of the "ucl" connector
 │   ├── scripts/                  # Helpers: run DAX against the model, validate visuals
@@ -87,4 +83,7 @@ These files exist locally but are ignored by `.gitignore`:
 | `ucl-app/dist/` | Built app; recreate with `npm run build` |
 | `ucl-app/.env.local`, `ucl-app/rayfin/.env*` | Local environment settings and secrets |
 | `ucl-app/rayfin/.deployments.json` | Deployment state of your Fabric App |
+| `ucl-app/.agents/`, `ucl-app/AGENTS.md`, `ucl-app/.mcp.json` | AI coding-agent tooling from the template |
+| `ucl-app/.github/`, `ucl-app/SECURITY.md`, `ucl-app/CODE_OF_CONDUCT.md`, `ucl-app/README.template.md` | Microsoft template boilerplate |
+| `ucl-app/test-query.json` | Local scratch query for testing the connector |
 | `.vscode/` | Personal editor settings |
