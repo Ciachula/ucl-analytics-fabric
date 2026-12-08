@@ -19,6 +19,12 @@ Below it are four tabs:
 
 Clicking a team opens its profile (form, matches, goals and assists).
 
+![League table with qualification zones](../images/app_league_table.png)
+
+![Team stats analyses](../images/app_stats.png)
+
+More screenshots: [matches](../images/app_matches.png), [players](../images/app_top_scorers.png).
+
 ## Stack
 
 - React, TypeScript, Vite, Tailwind CSS

@@ -39,7 +39,8 @@ ucl_project/
 ├── notebooks/   # Fabric notebooks: ESPN ingest (Raw) and Bronze load
 ├── dbt/         # dbt project: Silver and Gold models, tests, uv environment
 ├── ucl-app/     # Fabric App (React + Vite + Rayfin) on top of the semantic model
-└── images/      # Screenshots and diagrams used in the documentation
+├── docs/        # dbt documentation as a single static page (lineage, models, columns, tests)
+└── images/      # Screenshots used in the documentation
 ```
 
 See [repository_structure.md](repository_structure.md) for a file-by-file description.
@@ -84,12 +85,49 @@ npx rayfin connector add --type fabric-semanticmodel --name ucl --workspace-id <
 1. Notebook `01_ingest_espn` – downloads the season data into the Lakehouse.
 2. Notebook `02_bronze` – loads the files into Bronze tables.
 3. `dbt build` in the `dbt` folder – builds Silver and Gold and runs the tests.
+   Optional: `dbt docs generate --static` and copy `target/static_index.html` to `docs/index.html`.
 4. Create a semantic model on the Gold tables in Fabric.
 5. `npm run dev` in `ucl-app` – preview the app; `npx rayfin up --workspace-uri "<workspace-uri>"` – publish it to Fabric.
 
+## dbt documentation
+
+[docs/index.html](docs/index.html) is the dbt documentation generated with `dbt docs generate --static`:
+a single page with every model, column description, test and the lineage graph. Download it and open
+it in a browser, or publish the `docs/` folder with GitHub Pages.
+
 ## Screenshots
 
-Screenshots live in [images/](images/).
+All screenshots are in [images/](images/).
+
+### Fabric App
+
+League table with the qualification zones, form of the last 5 matches and the season KPI row:
+
+![Fabric App – league table with qualification zones](images/app_league_table.png)
+
+Matches with matchday, team and result filters and a summary of the selection:
+
+![Fabric App – matches with filters](images/app_matches.png)
+
+Player rankings with search and team filters, plus goals by team:
+
+![Fabric App – top scorers](images/app_top_scorers.png)
+
+Team stats: scatter chart with ready-made analyses, metric ranking and home advantage:
+
+![Fabric App – team stats analyses](images/app_stats.png)
+
+### Lakehouse
+
+Bronze, Silver and Gold tables in the `ucl_lh` Lakehouse:
+
+![Lakehouse tables](images/lakehouse_tables.png)
+
+### dbt lineage
+
+Example lineage from the dbt docs: raw match details → Silver match events → Gold event fact:
+
+![dbt lineage – match events](images/dbt_lineage.png)
 
 ### Semantic model
 
@@ -97,11 +135,6 @@ Star schema on the Gold tables: `dim_team` and `dim_player` with match, team, pl
 plus the `league_table` standings.
 
 ![Semantic model – relationships between Gold tables](images/semantic_model.png)
-
-<!-- More screenshots to add:
-![Fabric App – league phase table](images/app_league_table.png)
-![dbt lineage](images/dbt_lineage.png)
--->
 
 ## Data source
 

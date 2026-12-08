@@ -68,7 +68,18 @@ ucl_project/
 │       ├── services/             # Auth and language services
 │       └── *.spec.tsx / *.spec.ts   # Unit tests (Vitest)
 │
-└── images/                       # Screenshots and diagrams for the documentation (see images/README.md)
+├── docs/
+│   └── index.html                # dbt docs as one static page (dbt docs generate --static)
+│
+└── images/                       # Screenshots for the documentation
+    ├── README.md                 # What every image shows
+    ├── app_league_table.png      # App: league table with qualification zones
+    ├── app_matches.png           # App: matches with filters
+    ├── app_top_scorers.png       # App: player rankings
+    ├── app_stats.png             # App: team stats analyses
+    ├── lakehouse_tables.png      # Lakehouse tables (Bronze, Silver, Gold)
+    ├── dbt_lineage.png           # dbt lineage example
+    └── semantic_model.png        # Semantic model relationships
 ```
 
 ## Not in the repository
@@ -78,7 +89,7 @@ These files exist locally but are ignored by `.gitignore`:
 | Path | Why |
 | --- | --- |
 | `dbt/.venv/` | Python environment; recreate with `uv sync` |
-| `dbt/target/`, `dbt/logs/` | dbt build output and logs; recreated on every run |
+| `dbt/target/`, `dbt/logs/` | dbt build output and logs; recreated on every run (the shareable docs page is copied to `docs/`) |
 | `~/.dbt/profiles.yml` | Real connection settings with workspace and Lakehouse IDs |
 | `ucl-app/node_modules/` | npm packages; recreate with `npm install` |
 | `ucl-app/dist/` | Built app; recreate with `npm run build` |
