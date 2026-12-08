@@ -4,6 +4,8 @@ This project shows a complete data pipeline: from the public ESPN API, through a
 (Bronze → Silver → Gold) in Microsoft Fabric and transformations in dbt, to a semantic model and a
 Fabric App (React) - a dashboard with the league table and qualification zones, matches, players and team analyses.
 
+**dbt documentation (models, tests, lineage):** https://ciachula.github.io/ucl-analytics-fabric/
+
 ## Architecture
 
 ```mermaid
@@ -91,9 +93,10 @@ npx rayfin connector add --type fabric-semanticmodel --name ucl --workspace-id <
 
 ## dbt documentation
 
-[docs/index.html](docs/index.html) is the dbt documentation generated with `dbt docs generate --static`:
-a single page with every model, column description, test and the lineage graph. Download it and open
-it in a browser, or publish the `docs/` folder with GitHub Pages.
+The dbt documentation is published with GitHub Pages: **https://ciachula.github.io/ucl-analytics-fabric/**
+
+It is a single page with every model, column description, test and the lineage graph, generated with
+`dbt docs generate --static` and stored in [docs/index.html](docs/index.html).
 
 ## Screenshots
 
